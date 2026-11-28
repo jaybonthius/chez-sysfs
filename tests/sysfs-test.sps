@@ -52,9 +52,12 @@
     (check-equal? "in0" (hwmon-sensor-name (sensor (chip fixture "amdgpu" "0000:c5:00.0") (sensor-kind voltage) 0)))
     (check-equal? 5 (hwmon-sensor-value synthetic (sensor it87 (sensor-kind temperature) 1) (sensor-attribute lcrit)))))
 
-(test "a read that fails with EIO or ENODATA is no value, so the other sensors still read"
+(test "a read that fails with EIO or ENODATA is no value, as a missing file is, so the other sensors still read"
   (check-equal? (errno-kind absent) (host-errno-kind 5))
-  (check-equal? (errno-kind absent) (host-errno-kind 61)))
+  (check-equal? (errno-kind absent) (host-errno-kind 61))
+  (let ([broken (chip synthetic "broken" #f)])
+    (check-equal? #f (hwmon-sensor-value synthetic (sensor broken (sensor-kind temperature) 1) (sensor-attribute input)))
+    (check-equal? 30 (hwmon-sensor-value synthetic (sensor broken (sensor-kind temperature) 2) (sensor-attribute input)))))
 
 (test "on this machine every chip is listed once, and every input reads a number or #f"
   (let ([chips (sysfs-hwmon-chips machine)])

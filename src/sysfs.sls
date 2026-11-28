@@ -179,11 +179,11 @@
       (assertion-violation 'hwmon-sensor-value "not a sensor-attribute" attribute))
     (and (memq attribute (hwmon-sensor-attributes sensor))
          (let* ([kind (hwmon-sensor-kind sensor)]
-                [file (if (and (eq? kind 'pwm) (eq? attribute 'input))
+                [file (if (and (eq? kind (sensor-kind pwm)) (eq? attribute (sensor-attribute input)))
                           (format "pwm~a" (hwmon-sensor-index sensor))
                           (format "~a~a_~a" (stem-of kind) (hwmon-sensor-index sensor) attribute))]
                 [n (number fs (join (hwmon-sensor-chip-path sensor) file))])
-           (and n (if (eq? attribute 'alarm) n (* n (scale kind)))))))
+           (and n (if (eq? attribute (sensor-attribute alarm)) n (* n (scale kind)))))))
 
   ;; Processors
 

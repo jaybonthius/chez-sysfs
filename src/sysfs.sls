@@ -110,8 +110,7 @@
     (sealed #t)
     (fields kind index label attributes chip-path))
 
-  ;; "temp1_input" is the stem temp, the index 1 and the attribute input;
-  ;; a file with no suffix, such as pwm1, is the sensor's value.
+  ;; A file with no suffix, such as pwm1, is the sensor's value.
   (define (sensor-file name)
     (exists
       (lambda (stem)

@@ -22,7 +22,7 @@ A reader returns `#f` for a file that is absent or that the kernel answers with 
 |---|---|
 | `(make-sysfs)`, `(make-sysfs root)`, `sysfs?`, `sysfs-root` | a handle on `/sys`, or on `root`, which must name a directory |
 | `(sysfs-hwmon-chips fs)` | each `class/hwmon/hwmonN`: `hwmon-chip-name` (its `name` file), `-device` (the last part of its `device` link, or `#f`), `-path` and `-sensors`. Two chips may share a name, so a chip is told apart by its name and device, never by its number |
-| `hwmon-sensor-kind`, `-index`, `-label`, `-attributes` | a sensor's kind, `(sensor-kind temperature)` and `voltage`, `current`, `power`, `energy`, `fan`, `humidity`, `pwm`, `frequency`; its number; its `_label` text or `#f`; and the `(sensor-attribute input)` and `average`, `max`, `min`, `crit`, `lcrit`, `alarm`, `highest`, `lowest` files it has |
+| `hwmon-sensor-kind`, `-index`, `-name`, `-label`, `-attributes` | a sensor's kind, `(sensor-kind temperature)` and `voltage`, `current`, `power`, `energy`, `fan`, `humidity`, `pwm`, `frequency`; its number; its files' stem and number, such as `"temp1"`; its `_label` text or `#f`; and the `(sensor-attribute input)` and `average`, `max`, `min`, `crit`, `lcrit`, `alarm`, `highest`, `lowest` files it has |
 | `(hwmon-sensor-value fs sensor attribute)` | the attribute in the kind's base unit: degrees Celsius, volts and amperes from thousandths, watts and joules from millionths, fans in rpm, frequency in hertz, humidity as a ratio, PWM as the file's 0-255; an alarm 0 or 1; `#f` when absent or unreadable |
 | `(sysfs-cpu-online fs)` | the online processors' numbers |
 | `(sysfs-cpu-frequencies fs)` | `cpu-frequency-cpu`, `-current`, `-minimum`, `-maximum` in hertz, `-governor`, `-driver`, for each processor with `cpufreq` |

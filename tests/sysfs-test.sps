@@ -22,6 +22,7 @@
 (test "a temperature with its label, in degrees"
   (let ([tctl (sensor (chip fixture "k10temp" "0000:00:18.3") (sensor-kind temperature) 1)])
     (check-equal? "Tctl" (hwmon-sensor-label tctl))
+    (check-equal? "temp1" (hwmon-sensor-name tctl))
     (check-equal? (list (sensor-attribute input)) (hwmon-sensor-attributes tctl))
     (check-equal? 88625/1000 (hwmon-sensor-value fixture tctl (sensor-attribute input)))
     (check-equal? #f (hwmon-sensor-value fixture tctl (sensor-attribute crit)))))
@@ -47,6 +48,8 @@
     (check-equal? 1200 (hwmon-sensor-value synthetic (sensor it87 (sensor-kind fan) 1) (sensor-attribute input)))
     (check-equal? 300 (hwmon-sensor-value synthetic (sensor it87 (sensor-kind fan) 1) (sensor-attribute min)))
     (check-equal? 128 (hwmon-sensor-value synthetic (sensor it87 (sensor-kind pwm) 1) (sensor-attribute input)))
+    (check-equal? "pwm1" (hwmon-sensor-name (sensor it87 (sensor-kind pwm) 1)))
+    (check-equal? "in0" (hwmon-sensor-name (sensor (chip fixture "amdgpu" "0000:c5:00.0") (sensor-kind voltage) 0)))
     (check-equal? 5 (hwmon-sensor-value synthetic (sensor it87 (sensor-kind temperature) 1) (sensor-attribute lcrit)))))
 
 (test "a read that fails with EIO or ENODATA is no value, so the other sensors still read"

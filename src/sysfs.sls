@@ -5,7 +5,7 @@
 
     ;; Hardware monitors
     sysfs-hwmon-chips hwmon-chip? hwmon-chip-name hwmon-chip-device hwmon-chip-path hwmon-chip-sensors
-    hwmon-sensor? hwmon-sensor-kind hwmon-sensor-index hwmon-sensor-label hwmon-sensor-attributes
+    hwmon-sensor? hwmon-sensor-kind hwmon-sensor-index hwmon-sensor-name hwmon-sensor-label hwmon-sensor-attributes
     hwmon-sensor-value sensor-kind sensor-attribute
 
     ;; Processors
@@ -126,6 +126,10 @@
       stems))
 
   (define (stem-of kind) (car (find (lambda (stem) (eq? (cdr stem) kind)) stems)))
+
+  (define (hwmon-sensor-name sensor)
+    (unless (hwmon-sensor? sensor) (assertion-violation 'hwmon-sensor-name "not a hwmon sensor" sensor))
+    (format "~a~a" (stem-of (hwmon-sensor-kind sensor)) (hwmon-sensor-index sensor)))
 
   (define (chip-sensors fs relative)
     (let ([found (filter values (map sensor-file (entries fs relative)))])
